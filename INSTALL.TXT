@@ -1,4 +1,4 @@
-DIALDRAW  ANSI Editor for The Major BBS v10                Install Guide  v1.1
+DIALDRAW  ANSI Editor for The Major BBS v10                Install Guide  v1.2
 ==============================================================================
 By Marc (Dialsoft) and Claude (Anthropic AI).
 
@@ -18,7 +18,7 @@ WHAT YOU NEED
 
 OPTION A: INSTALLER (easiest)
 1. Shut the BBS down completely.
-2. Double-click DIALDRAW-v1.1-Setup.exe.
+2. Double-click DIALDRAW-v1.2-Setup.exe.
    Windows may say "Windows protected your PC" because the file is new
    and unsigned: click "More info", then "Run anyway".
 3. Check the folder (C:\BBSV10) and click Install.  The installer will
@@ -27,7 +27,7 @@ OPTION A: INSTALLER (easiest)
 
 OPTION B: ZIP
 1. Shut the BBS down completely.
-2. Unzip DIALDRAW-v1.1.zip into C:\BBSV10, keeping folders.
+2. Unzip DIALDRAW-v1.2.zip into C:\BBSV10, keeping folders.
 3. Start the BBS.
 
 WHAT GETS INSTALLED
@@ -63,41 +63,61 @@ C:\BBSV10 is not the one from this release: install it again.  The editor
 switches itself off rather than risk the BBS.
 
 THE MENU
-    E  Edit pictures     V  View the gallery     H  Help     X  Exit
+    N  New picture       O  Open a picture or screen      V  View the gallery
+    H  Help              X  Exit
     C  Settings screen (sysops only)
+O goes straight to the Open list: your pictures, the gallery and, for
+sysops, the menu tree screens, every BBS screen file and .MSG text blocks.
 
 KEYS IN THE EDITOR
-The top line shows the key bar of the BBS's own full-screen editor, and
-those keys work the same way here:
+Two key bars sit on top.  The first is the BBS's own full-screen editor
+bar, and those keys work the same way here:
     ^X LINEDT  line drawing: single, double, off
     ^G SAVE    save (asks for a name the first time)
     ^O QUIT    leave the editor (asks about unsaved changes)
     ^T TOPIC   name the picture and save it (save as)
-    ^R HELP    four pages of help
+    ^R HELP    five pages of help
     ^U PgUp    ^D PgDn   page up and down
     ^Z CONFIG  picture options
-ESC alone opens the menus.  "Alt-x" means hold Alt and press x, or press
-ESC and then x quickly.
+The second holds DIALDRAW's most used keys:
+    ^K UNDO    ^N REDO   ^E TXTVAR  text variable (put one, or change one)
+    ^A COLOR   ^B BLOCK  ^F CHRSET  next character set
+    ^P VIEW    preview as callers see it      ESC MENUS
+("^K" means hold Ctrl and press K.)  "Alt-x" means hold Alt and press x,
+or press ESC and then x quickly.
     Arrows Home End PgUp PgDn   move          Ins / Ctrl-V  insert mode
     F1-F10 (or ESC 1..0)        draw the 10 characters of the current set
-    Alt-F  pick a set   Ctrl-F / Ctrl-N  next / previous set (15 sets)
+    Alt-F  pick a set   Alt-] / Alt-[  next / previous set (15 sets)
     Alt-T  table of every character
-    Alt-A / Ctrl-A  color picker      Alt-K / Ctrl-K  pick up a color
-    Alt-D           line drawing (same as ^X)
-    Alt-B / Ctrl-B  mark a block, ENTER for copy, cut, move, fill,
-                    recolor, erase, flip, save as a file
+    Alt-A  color picker               Alt-K  pick up a color
+    Alt-D  line drawing (same as ^X)
+    Alt-B  mark a block, ENTER for copy, cut, move, fill, recolor,
+           erase, flip, save as a file
     Alt-W  paste (T = see-through blanks, ENTER drops it)
     Alt-U  undo                       Alt-R  redo
-    Alt-I / Ctrl-E  insert line       Alt-Y / Ctrl-Y  delete line
+    Alt-I  insert line                Alt-Y / Ctrl-Y  delete line
     Alt-J / Alt-E   insert / delete column     Alt-C  center the line
-    Alt-V           insert a BBS text variable
+    Alt-V  text variable (same as ^E)
     Alt-S / Ctrl-W  save   Alt-L open   Alt-N new   Alt-O picture options
-    Alt-P / Ctrl-P  preview as callers see it   Alt-X leave the editor
+    Alt-P  preview                    Alt-X leave the editor
+
+FILE NAMES
+Letters, digits, - and _, up to 24 characters; .ANS is added if you give
+no extension (.ASC and .TXT save characters only).  Names Windows or the
+BBS own are refused with a message: CON, PRN, AUX, NUL, COM1-COM9,
+LPT1-LPT9, CLOCK$ (with any extension, in any folder), DIALDRAW,
+WGSERVER, MAJORBBS, BBSUSR, WGSMENU..., GALCAT, GALEXCEP, GALMSG, and
+AUTOSAVE (the editor's own rescue copy).
 
 TEXT VARIABLES AND POSITIONS
-Insert > Text variable lists every text variable the BBS has registered,
-including those added by other modules.  Choose a width and left, center
-or right alignment, or "as is".  The variable shows as a colored bar and
+^E (or Insert > Text variable) lists every text variable the BBS has
+registered, including those added by other modules, or type a name.
+Choose left, center or right alignment, or "as is", and a width.  ^E on
+a variable already in the picture changes it: how it lines up, its
+width, which variable it is, or removes it (^K undoes any of these).
+The status bar names the variable under the cursor.  Variables in
+screens you open (.ANS files or MSG text blocks) are kept exactly as
+they were when you save.  The variable shows as a colored bar and
 is saved in the BBS's own format (the same bytes the built-in editor
 writes), so the BBS fills it in when the screen is shown from a MSG text
 block.  With "Fixed layout at vars" on, everything after a variable stays
@@ -107,13 +127,27 @@ position: where the cursor is left at the end (the "final cursor
 position" of the built-in editor), for example right after "Your
 choice: ".  Both show as markers and are saved as cursor moves.
 
-EDITING THE BBS'S OWN SCREENS (sysops)
-File > Open > "BBS text blocks (.MSG files)" lists the .MSG files in
-C:\BBSV10, then the type T text blocks in the one you pick.  Edit the
-block and save: only that block changes, the old file is kept in
-DIALDRAW\BACKUP (NAME.B1 is the newest, MSGBAK copies), and the BBS uses
-the change after its next restart.  A text block holds at most 25 lines
-of 79 columns, like the built-in editor.  Turn this off with MSGEDIT.
+EDITING THE BBS'S OWN SCREENS (sysops, SYSKEY)
+Open (O on the menu, Alt-L in the editor) offers three board folders:
+  Menu tree screens  reads the menu tree (WGSMENU2.DAT, read only: it is
+      never written or locked) and lists every terminal page with its
+      screen file, size and title: TOP.ANS, GAMES.ANS, file pages such as
+      GALGIC.TXT.  A menu page whose file has no extension gets NAME.ANS
+      and NAME.ASC (whichever exist).  When a page names a screen that
+      is not there yet it shows "(new)": open it, draw, and ^G creates
+      it.  If the menu file can't be read, the list says why.
+  BBS screen files   every .ANS, .ASC and .TXT in C:\BBSV10 and two
+      folder levels below it (SUB\NAME.ANS).
+  BBS text blocks    the .MSG files in C:\BBSV10, then the type T text
+      blocks of the one you pick.  Only that block changes; the BBS uses
+      the change after its next restart.  A text block holds at most 25
+      lines of 79 columns, like the built-in editor.  MSGEDIT turns this
+      folder off.
+Saving over a board file first copies the old one to DIALDRAW\BACKUP:
+TOP_ANS.B1 (screens: folder parts and the dot become _) or NAME.B1 (.MSG
+files) is the newest, MSGBAK copies are kept.  If the copy can't be
+made, nothing is changed.  Board files can't be deleted from DIALDRAW,
+and no path can reach outside the BBS folder.
 
 SETTINGS
 Every option is in DIALDRAW.MSG (edit with your usual configuration
@@ -127,7 +161,8 @@ Security
     CFGKEY    key for the settings screen (default SYSOP = sysops only)
     EDITKEY   key needed to draw (empty = everybody)
     PUBKEY    key needed to publish to the gallery (empty = everybody)
-    SYSKEY    key for sysop folders and MSG editing (empty = sysops only)
+    SYSKEY    key for the board's screens, sysop folders and MSG editing
+              (empty = sysops only)
 The editor
     ROWS      caller screen lines (24 or 25)
     MAXROWS   lines per picture (25-999, default 200)
@@ -136,7 +171,7 @@ The editor
     ESCMS     how long to wait after ESC before opening the menus
     DEFFG / DEFBG / DEFSET   starting colors and character set
     TOPBAR    status bar at the top instead of the bottom
-    KEYBAR    the BBS editor's key bar on the top line (keys work anyway)
+    KEYBAR    the two key bars on top (keys work anyway)
     BELL      beep on mistakes
     IDLESEC   idle seconds before the editor closes (work is kept)
     MAXBYTES  most bytes sent at once: lower it for modem callers
@@ -154,7 +189,7 @@ Files
     MAXFILES  pictures per caller
     GALLERY   public gallery on or off
     MSGEDIT   sysops may edit .MSG text blocks
-    MSGBAK    .MSG backups kept (1-9)
+    MSGBAK    backups kept of each .MSG file or board screen (1-9)
     SYSDIR1-3 sysop folders (inside or outside the BBS folder)
     DATADIR   data folder (default DIALDRAW)
 
@@ -171,14 +206,17 @@ the module page from the Menu Tree.  It asks whether to keep the
 pictures and settings.
 
 TESTING
-Every build runs the full test suite before anything is packaged: about
-290,000 checks on the editor (line drawing joins, undo back to the exact
+Every build runs the full test suite before anything is packaged: the
+settings screen template against every rule in the SDK's FSD.H, about
+296,000 checks on the editor (line drawing joins, undo back to the exact
 earlier picture, hundreds of random ANSI file and MSG text block round
 trips, every menu item and dialog, the screen output against a strict
 terminal model under tight byte budgets, random-key fuzzing) and the real
 module code driven through a stand-in BBS (startup checks, file safety,
-gallery rules, MSG backups, autosave, eight editors at once, the
-settings screen).
+gallery rules, MSG backups, the menu tree screens read from a stock
+WGSMENU2.DAT, saving TOP.ANS back with its text variable and a backup,
+reserved names and paths, autosave, eight editors at once, the settings
+screen).
 
 SOURCES
     The Major BBS v10 module SDK and Developer's Guide (polling routines,
@@ -186,6 +224,11 @@ SOURCES
       https://github.com/TheMajorBBS/MBBS-v10-module-SDK
     MBBSEmu (MSG option numbering, text variable format)
       https://github.com/mbbsemu/MBBSEmu
+    The MajorBBS Emulation Project, wbtrv32 (MIT License): the Btrieve
+      file format read by BTRREAD.C, and its stock WGSMENU2.DAT
+      https://github.com/mbbsemu/wbtrv32
+    Microsoft, "Naming Files, Paths, and Namespaces" (reserved device
+      names)  https://learn.microsoft.com/windows/win32/fileio/naming-a-file
     ECMA-48 (ANSI X3.64) escape sequences; IBM PC code page 437
     SAUCE 00 specification (ACiD Productions)
     TheDraw (TheSoft Programming Services) for the way an ANSI editor
