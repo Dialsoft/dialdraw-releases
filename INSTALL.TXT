@@ -1,4 +1,4 @@
-DIALDRAW  ANSI Editor for The Major BBS v10                Install Guide  v1.0
+DIALDRAW  ANSI Editor for The Major BBS v10                Install Guide  v1.1
 ==============================================================================
 By Marc (Dialsoft) and Claude (Anthropic AI).
 
@@ -18,7 +18,7 @@ WHAT YOU NEED
 
 OPTION A: INSTALLER (easiest)
 1. Shut the BBS down completely.
-2. Double-click DIALDRAW-v1.0-Setup.exe.
+2. Double-click DIALDRAW-v1.1-Setup.exe.
    Windows may say "Windows protected your PC" because the file is new
    and unsigned: click "More info", then "Run anyway".
 3. Check the folder (C:\BBSV10) and click Install.  The installer will
@@ -27,7 +27,7 @@ OPTION A: INSTALLER (easiest)
 
 OPTION B: ZIP
 1. Shut the BBS down completely.
-2. Unzip DIALDRAW-v1.0.zip into C:\BBSV10, keeping folders.
+2. Unzip DIALDRAW-v1.1.zip into C:\BBSV10, keeping folders.
 3. Start the BBS.
 
 WHAT GETS INSTALLED
@@ -67,6 +67,15 @@ THE MENU
     C  Settings screen (sysops only)
 
 KEYS IN THE EDITOR
+The top line shows the key bar of the BBS's own full-screen editor, and
+those keys work the same way here:
+    ^X LINEDT  line drawing: single, double, off
+    ^G SAVE    save (asks for a name the first time)
+    ^O QUIT    leave the editor (asks about unsaved changes)
+    ^T TOPIC   name the picture and save it (save as)
+    ^R HELP    four pages of help
+    ^U PgUp    ^D PgDn   page up and down
+    ^Z CONFIG  picture options
 ESC alone opens the menus.  "Alt-x" means hold Alt and press x, or press
 ESC and then x quickly.
     Arrows Home End PgUp PgDn   move          Ins / Ctrl-V  insert mode
@@ -74,14 +83,14 @@ ESC and then x quickly.
     Alt-F  pick a set   Ctrl-F / Ctrl-N  next / previous set (15 sets)
     Alt-T  table of every character
     Alt-A / Ctrl-A  color picker      Alt-K / Ctrl-K  pick up a color
-    Alt-D / Ctrl-D  line drawing: single, double, off
+    Alt-D           line drawing (same as ^X)
     Alt-B / Ctrl-B  mark a block, ENTER for copy, cut, move, fill,
                     recolor, erase, flip, save as a file
     Alt-W  paste (T = see-through blanks, ENTER drops it)
-    Alt-U / Ctrl-U  undo              Alt-R / Ctrl-R  redo
+    Alt-U  undo                       Alt-R  redo
     Alt-I / Ctrl-E  insert line       Alt-Y / Ctrl-Y  delete line
     Alt-J / Alt-E   insert / delete column     Alt-C  center the line
-    Alt-V / Ctrl-Z  insert a BBS text variable
+    Alt-V           insert a BBS text variable
     Alt-S / Ctrl-W  save   Alt-L open   Alt-N new   Alt-O picture options
     Alt-P / Ctrl-P  preview as callers see it   Alt-X leave the editor
 
@@ -127,6 +136,7 @@ The editor
     ESCMS     how long to wait after ESC before opening the menus
     DEFFG / DEFBG / DEFSET   starting colors and character set
     TOPBAR    status bar at the top instead of the bottom
+    KEYBAR    the BBS editor's key bar on the top line (keys work anyway)
     BELL      beep on mistakes
     IDLESEC   idle seconds before the editor closes (work is kept)
     MAXBYTES  most bytes sent at once: lower it for modem callers
