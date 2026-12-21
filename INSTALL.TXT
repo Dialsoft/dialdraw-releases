@@ -1,0 +1,186 @@
+DIALDRAW  ANSI Editor for The Major BBS v10                Install Guide  v1.0
+==============================================================================
+By Marc (Dialsoft) and Claude (Anthropic AI).
+
+DIALDRAW is a full-screen ANSI editor that works like TheDraw, right inside
+your BBS.  Callers and sysops draw ANSI screens over telnet with F-key
+character sets, self-joining line drawing, blocks, a color picker and
+undo.  It understands Worldgroup text variables (USERID, DATE...) and
+start and end (final cursor) positions, and sysops can edit the text
+blocks of the BBS's own .MSG files with it.
+
+WHAT YOU NEED
+- The Major BBS v10 (default folder C:\BBSV10).
+- Nothing else.  DIALDRAW installs no runtimes and no registry entries.
+- Callers need an ANSI terminal (SyncTERM, NetRunner, DialComm, mTelnet,
+  qodem...).  80x24 or larger.  F-keys and Alt help but are not needed:
+  every command is also on the ESC menus and on Ctrl keys.
+
+OPTION A: INSTALLER (easiest)
+1. Shut the BBS down completely.
+2. Double-click DIALDRAW-v1.0-Setup.exe.
+   Windows may say "Windows protected your PC" because the file is new
+   and unsigned: click "More info", then "Run anyway".
+3. Check the folder (C:\BBSV10) and click Install.  The installer will
+   not continue while the BBS is running.
+4. Start the BBS.
+
+OPTION B: ZIP
+1. Shut the BBS down completely.
+2. Unzip DIALDRAW-v1.0.zip into C:\BBSV10, keeping folders.
+3. Start the BBS.
+
+WHAT GETS INSTALLED
+In C:\BBSV10 (the BBS only looks for modules here):
+    DIALDRAW.DLL   the editor
+    DIALDRAW.MDF   module definition
+    DIALDRAW.MSG   options and texts (the BBS builds DIALDRAW.MCV from it)
+In C:\BBSV10\DIALDRAW (everything else):
+    DIALDRAW.TXT   this guide          DIALDRAW.RLN  release notes
+    DIALMRG.EXE    keeps your MSG edits when you upgrade
+    DIALUNIN.EXE   uninstaller (installer version only)
+Created by the editor:
+    USERS\         one private picture folder per caller
+    GALLERY\       the public gallery
+    SCREENS\       sysop folder 1 (change it with SYSDIR1)
+    BACKUP\        earlier versions of .MSG files edited in DIALDRAW
+    DIALDRAW.CFG   settings screen values
+    DIALDRAW.LOG   who opened, saved and changed what (DIALDRAW.OLD at 1 MB)
+
+ADD IT TO THE MENU TREE (required)
+In the Menu Tree editor add a module page for "DIALDRAW ANSI Editor",
+for example in your main or sysop menu.  The BBS only loads the module
+while a menu page uses it.  If it is missing from the offline Menu Tree
+editor's pick list, add the page with Menu Magician while the BBS is
+running.
+
+CHECK IT LOADED
+After adding the page, restart the BBS.  In the audit trail look for:
+    DIALDRAW LOADED              every start (with the number of text
+                                 variables the BBS has)
+If you see DIALDRAW OLD DIALDRAW.MSG instead, the DIALDRAW.MSG in
+C:\BBSV10 is not the one from this release: install it again.  The editor
+switches itself off rather than risk the BBS.
+
+THE MENU
+    E  Edit pictures     V  View the gallery     H  Help     X  Exit
+    C  Settings screen (sysops only)
+
+KEYS IN THE EDITOR
+ESC alone opens the menus.  "Alt-x" means hold Alt and press x, or press
+ESC and then x quickly.
+    Arrows Home End PgUp PgDn   move          Ins / Ctrl-V  insert mode
+    F1-F10 (or ESC 1..0)        draw the 10 characters of the current set
+    Alt-F  pick a set   Ctrl-F / Ctrl-N  next / previous set (15 sets)
+    Alt-T  table of every character
+    Alt-A / Ctrl-A  color picker      Alt-K / Ctrl-K  pick up a color
+    Alt-D / Ctrl-D  line drawing: single, double, off
+    Alt-B / Ctrl-B  mark a block, ENTER for copy, cut, move, fill,
+                    recolor, erase, flip, save as a file
+    Alt-W  paste (T = see-through blanks, ENTER drops it)
+    Alt-U / Ctrl-U  undo              Alt-R / Ctrl-R  redo
+    Alt-I / Ctrl-E  insert line       Alt-Y / Ctrl-Y  delete line
+    Alt-J / Alt-E   insert / delete column     Alt-C  center the line
+    Alt-V / Ctrl-Z  insert a BBS text variable
+    Alt-S / Ctrl-W  save   Alt-L open   Alt-N new   Alt-O picture options
+    Alt-P / Ctrl-P  preview as callers see it   Alt-X leave the editor
+
+TEXT VARIABLES AND POSITIONS
+Insert > Text variable lists every text variable the BBS has registered,
+including those added by other modules.  Choose a width and left, center
+or right alignment, or "as is".  The variable shows as a colored bar and
+is saved in the BBS's own format (the same bytes the built-in editor
+writes), so the BBS fills it in when the screen is shown from a MSG text
+block.  With "Fixed layout at vars" on, everything after a variable stays
+in its column whatever the value's length.
+Insert > Start position: where the screen begins drawing.  Insert > End
+position: where the cursor is left at the end (the "final cursor
+position" of the built-in editor), for example right after "Your
+choice: ".  Both show as markers and are saved as cursor moves.
+
+EDITING THE BBS'S OWN SCREENS (sysops)
+File > Open > "BBS text blocks (.MSG files)" lists the .MSG files in
+C:\BBSV10, then the type T text blocks in the one you pick.  Edit the
+block and save: only that block changes, the old file is kept in
+DIALDRAW\BACKUP (NAME.B1 is the newest, MSGBAK copies), and the BBS uses
+the change after its next restart.  A text block holds at most 25 lines
+of 79 columns, like the built-in editor.  Turn this off with MSGEDIT.
+
+SETTINGS
+Every option is in DIALDRAW.MSG (edit with your usual configuration
+tool, under "DIALDRAW ANSI Editor").  Sysops can also change them live
+on the settings screen (C on the menu); those are saved in
+DIALDRAW\DIALDRAW.CFG and apply to every editor opened afterward, no
+restart.  Set "Let the sysop screen override these?" to NO to use only
+the MSG.
+
+Security
+    CFGKEY    key for the settings screen (default SYSOP = sysops only)
+    EDITKEY   key needed to draw (empty = everybody)
+    PUBKEY    key needed to publish to the gallery (empty = everybody)
+    SYSKEY    key for sysop folders and MSG editing (empty = sysops only)
+The editor
+    ROWS      caller screen lines (24 or 25)
+    MAXROWS   lines per picture (25-999, default 200)
+    UNDO      undo history in cells (500-20000)
+    FULLW     allow drawing in column 80
+    ESCMS     how long to wait after ESC before opening the menus
+    DEFFG / DEFBG / DEFSET   starting colors and character set
+    TOPBAR    status bar at the top instead of the bottom
+    BELL      beep on mistakes
+    IDLESEC   idle seconds before the editor closes (work is kept)
+    MAXBYTES  most bytes sent at once: lower it for modem callers
+    HOLDMSG   refuse pages from other users while editing
+New pictures
+    WIDTH     79 or 80 columns (79 is safe: the BBS wraps at column 80)
+    CLS       start with a clear screen
+    SAUCE     add a SAUCE record (title, author, group)
+    VARFIX    fixed layout at text variables
+    COMPRESS  shorter files (blank runs become cursor moves)
+    VARVAL    live variable values in the preview
+    VARLIVE   which variables the preview may call for a live value
+Files
+    MAXSIZE   biggest picture file in bytes
+    MAXFILES  pictures per caller
+    GALLERY   public gallery on or off
+    MSGEDIT   sysops may edit .MSG text blocks
+    MSGBAK    .MSG backups kept (1-9)
+    SYSDIR1-3 sysop folders (inside or outside the BBS folder)
+    DATADIR   data folder (default DIALDRAW)
+
+UPGRADING
+The installer keeps a copy of the old files in DIALDRAW\BACKUP and merges
+your DIALDRAW.MSG text and option edits into the new DIALDRAW.MSG.
+Zip users: copy C:\BBSV10\DIALDRAW.MSG to C:\BBSV10\DIALDRAW\OLD.MSG
+before unzipping, then run in C:\BBSV10:
+    DIALDRAW\DIALMRG DIALDRAW\OLD.MSG DIALDRAW.MSG DIALDRAW.MSG
+
+UNINSTALL
+Run C:\BBSV10\DIALDRAW\DIALUNIN.EXE with the BBS shut down, then remove
+the module page from the Menu Tree.  It asks whether to keep the
+pictures and settings.
+
+TESTING
+Every build runs the full test suite before anything is packaged: about
+290,000 checks on the editor (line drawing joins, undo back to the exact
+earlier picture, hundreds of random ANSI file and MSG text block round
+trips, every menu item and dialog, the screen output against a strict
+terminal model under tight byte budgets, random-key fuzzing) and the real
+module code driven through a stand-in BBS (startup checks, file safety,
+gallery rules, MSG backups, autosave, eight editors at once, the
+settings screen).
+
+SOURCES
+    The Major BBS v10 module SDK and Developer's Guide (polling routines,
+      btuchi, btuoba, NOINJO, FSD, MSG options, text variables, WGSDRAW)
+      https://github.com/TheMajorBBS/MBBS-v10-module-SDK
+    MBBSEmu (MSG option numbering, text variable format)
+      https://github.com/mbbsemu/MBBSEmu
+    ECMA-48 (ANSI X3.64) escape sequences; IBM PC code page 437
+    SAUCE 00 specification (ACiD Productions)
+    TheDraw (TheSoft Programming Services) for the way an ANSI editor
+      should feel; DIALDRAW's code and screens are its own
+
+CREDITS
+    Marc (Dialsoft)          idea, design, testing on a live board
+    Claude (Anthropic AI)    design, code, builds and tests
