@@ -7,6 +7,22 @@
 Newest first. Each `## vX.Y` section becomes a GitHub release (zip + Setup.exe)
 and is shipped inside the package as DIALDRAW\DIALDRAW.RLN.
 
+## v1.6 (2026-12-22) Cleaner exit and safer hang-ups
+
+> The menu no longer prints ragged after leaving the editor, and hang-ups are safer
+
+Fixed
+- After leaving the editor, the menu could arrive while the editor's last output
+  was still being sent, and then its lines could print over each other. It now
+  waits for that output to finish (at most 5 seconds).
+- A key pressed at the very moment a caller hung up could reach memory that had
+  just been released. Each channel now keeps its memory.
+
+Changed
+- Every build now checks the source against the rules of the v10 Server
+  Developer's Guide and the GSBL Programmer's Guide that led to these fixes,
+  and the stand-in BBS used for testing enforces them too.
+
 ## v1.5 (2026-12-21) Works with DIALTREE
 
 > DIALTREE, the live menu tree editor, can now open a page's screen right in DIALDRAW and get you back afterward.
