@@ -7,6 +7,15 @@
 Newest first. Each `## vX.Y` section becomes a GitHub release (zip + Setup.exe)
 and is shipped inside the package as DIALDRAW\DIALDRAW.RLN.
 
+## v1.8.1 (2026-12-25) Sounds
+
+> Short sounds instead of the beep, in terminals that can play them
+
+- In DialComm and SyncTERM, the editor plays a short sound when it is ready,
+  when a picture is saved, and when something is refused. Terminals are asked
+  first; all others get the beep, as before.
+- The setting "Beep on mistakes" switches these sounds as well.
+
 ## v1.7.1 (2026-12-24) New installer
 
 > A new installer and uninstaller, with the Dialsoft logo animation
