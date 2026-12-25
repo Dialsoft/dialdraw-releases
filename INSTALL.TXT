@@ -1,4 +1,4 @@
-DIALDRAW  ANSI Editor for The Major BBS v10                Install Guide  v1.6
+DIALDRAW  ANSI Editor for The Major BBS v10                Install Guide  v1.7.1
 ==============================================================================
 By Marc (Dialsoft) and Claude (Anthropic AI).
 
@@ -11,14 +11,15 @@ blocks of the BBS's own .MSG files with it.
 
 WHAT YOU NEED
 - The Major BBS v10 (default folder C:\BBSV10).
-- Nothing else.  DIALDRAW installs no runtimes and no registry entries.
+- Nothing else.  DIALDRAW installs no runtimes.  Setup adds one entry to
+  Windows Settings > Apps, so you can uninstall it there.
 - Callers need an ANSI terminal (SyncTERM, NetRunner, DialComm, mTelnet,
   qodem...).  80x24 or larger.  F-keys and Alt help but are not needed:
   every command is also on the ESC menus and on Ctrl keys.
 
 OPTION A: INSTALLER (easiest)
 1. Shut the BBS down completely.
-2. Double-click DIALDRAW-v1.6-Setup.exe.
+2. Double-click DIALDRAW-v1.7.1-Setup.exe.
    Windows may say "Windows protected your PC" because the file is new
    and unsigned: click "More info", then "Run anyway".
 3. Check the folder (C:\BBSV10) and click Install.  The installer will
@@ -27,7 +28,7 @@ OPTION A: INSTALLER (easiest)
 
 OPTION B: ZIP
 1. Shut the BBS down completely.
-2. Unzip DIALDRAW-v1.6.zip into C:\BBSV10, keeping folders.
+2. Unzip DIALDRAW-v1.7.zip into C:\BBSV10, keeping folders.
 3. Start the BBS.
 
 WHAT GETS INSTALLED
