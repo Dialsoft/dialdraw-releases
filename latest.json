@@ -1,14 +1,14 @@
 {
   "name": "DIALDRAW",
   "description": "DIALDRAW: a full-screen, TheDraw-style ANSI editor that runs right inside The Major BBS v10",
-  "version": "1.8.1",
-  "tag": "DIALDRAW-v1.8.1",
-  "published": "2026-12-25",
-  "setup": "https://github.com/Dialsoft/dialdraw-releases/releases/download/DIALDRAW-v1.8.1/DIALDRAW-v1.8.1-Setup.exe",
-  "setup_size": 431717,
-  "zip": "https://github.com/Dialsoft/dialdraw-releases/releases/download/DIALDRAW-v1.8.1/DIALDRAW-v1.8.1.zip",
-  "zip_size": 175636,
-  "release": "https://github.com/Dialsoft/dialdraw-releases/releases/tag/DIALDRAW-v1.8.1",
+  "version": "1.8.2",
+  "tag": "DIALDRAW-v1.8.2",
+  "published": "2026-12-26",
+  "setup": "https://github.com/Dialsoft/dialdraw-releases/releases/download/DIALDRAW-v1.8.2/DIALDRAW-v1.8.2-Setup.exe",
+  "setup_size": 431359,
+  "zip": "https://github.com/Dialsoft/dialdraw-releases/releases/download/DIALDRAW-v1.8.2/DIALDRAW-v1.8.2.zip",
+  "zip_size": 175831,
+  "release": "https://github.com/Dialsoft/dialdraw-releases/releases/tag/DIALDRAW-v1.8.2",
   "notes": "https://raw.githubusercontent.com/Dialsoft/dialdraw-releases/main/RELEASE_NOTES.md",
   "install": "https://raw.githubusercontent.com/Dialsoft/dialdraw-releases/main/INSTALL.TXT"
 }
