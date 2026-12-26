@@ -1,4 +1,4 @@
-DIALDRAW  ANSI Editor for The Major BBS v10                Install Guide  v1.8.1
+DIALDRAW  ANSI Editor for The Major BBS v10                Install Guide  v1.8.2
 ==============================================================================
 By Marc (Dialsoft) and Claude (Anthropic AI).
 
@@ -19,7 +19,7 @@ WHAT YOU NEED
 
 OPTION A: INSTALLER (easiest)
 1. Shut the BBS down completely.
-2. Double-click DIALDRAW-v1.8.1-Setup.exe.
+2. Double-click DIALDRAW-v1.8.2-Setup.exe.
    Windows may say "Windows protected your PC" because the file is new
    and unsigned: click "More info", then "Run anyway".
 3. Check the folder (C:\BBSV10) and click Install.  The installer will

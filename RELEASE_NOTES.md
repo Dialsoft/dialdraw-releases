@@ -7,6 +7,19 @@
 Newest first. Each `## vX.Y` section becomes a GitHub release (zip + Setup.exe)
 and is shipped inside the package as DIALDRAW\DIALDRAW.RLN.
 
+## v1.8.2 (2026-12-26) Settings screen opens
+
+> The settings screen no longer locks up the sysop who opens it
+
+Fixed
+- **C** (settings) locked up the channel: the screen never came and no key
+  was taken any more. The BBS locks the keyboard until such a screen has
+  been sent, and DIALDRAW forgot to send it. Every version up to 1.8.1
+  has this fault.
+  The fix in v1.2 cured another fault of the same screen, not this one.
+
+Nothing else has changed. Your settings and data stay as they are.
+
 ## v1.8.1 (2026-12-25) Sounds
 
 > Short sounds instead of the beep, in terminals that can play them
